@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A1 Market Lottery Shift Sheet</title>
+<link rel="stylesheet" href="a1_market_lottery_three_day_sheet.css">
+</head>
+<body>
+<header>
+<h1>A1 Market Lottery Shift Sheet</h1>
+<div class="nav">
+<button onclick="showPage('previous')">Previous Day</button>
+<button onclick="showPage('current')" class="green">Current Day</button>
+<button onclick="showPage('next')" class="secondary">Next Day</button>
+<button onclick="showPage('stopBooked')" class="secondary">Stop Booked</button>
+<button onclick="openLoginPage()" class="secondary">Clerk Login</button>
+<button onclick="saveCurrent()" class="green">Save Current</button>
+<button onclick="window.print()">Print</button>
+</div>
+</header>
+
+<section id="login" class="page active">
+<div class="login-card">
+<h2 style="margin:0 0 10px;">Clerk Login</h2>
+<div class="login-banner">Sign in with your username and initials. The initials will fill the Clerk field on the sheet, and the login date/time will be saved for the shift.</div>
+<div class="login-grid">
+<div class="field"><label>Username</label><input id="loginUsername" placeholder="Your username"></div>
+<div class="field"><label>Initials</label><input id="loginInitials" placeholder="AB"></div>
+<div class="field"><label>Date</label><input id="loginDate" type="date" readonly></div>
+<div class="field"><label>Login Time</label><input id="loginTime" type="time" readonly></div>
+</div>
+<div class="login-actions">
+<button onclick="submitLogin()" class="green">Start Shift</button>
+<button onclick="clearLogin()" class="secondary">Clear Login</button>
+</div>
+<div id="loginMessage" class="status-line"></div>
+</div>
+</section>
+
+<section id="previous" class="page">
+<div class="sheet">
+<div class="locked-banner">Previous day is locked. To correct mistakes, unlock with password.
+<button onclick="unlockPrevious()" class="red">Unlock Previous Day</button>
+<button onclick="lockPrevious()" class="secondary">Lock</button>
+</div>
+<div class="sheet-top">
+<div class="field"><label>Store</label><input value="A1 MARKET" readonly></div>
+<div class="field"><label>Date</label><input id="prevDate" value="03/27/2026" readonly></div>
+<div class="field"><label>Day</label><input id="prevDay" value="Friday" readonly></div>
+</div>
+<div class="table-wrap"><table><thead id="prevHead"></thead><tbody id="prevBody"></tbody></table></div>
+<div class="summary"><div></div><div class="summary-box">
+<div class="summary-row"><span>Total Instant Tickets</span><span id="prevInstant">$0</span></div>
+<div class="summary-row"><span>Total Online Sales (SR-52)</span><span>$</span></div>
+<div class="summary-row"><span>Total Sales For Day</span><span>$</span></div>
+<div class="summary-row"><span>[-] Cashes (SR-34)</span><span>$</span></div>
+<div class="summary-row"><span>[-] Online Cashes (SR-50)</span><span>$</span></div>
+<div class="summary-row"><span>Total Cash in Hand</span><span>$</span></div>
+</div></div>
+</div>
+</section>
+
+<section id="current" class="page active">
+<div class="sheet">
+<div class="sheet-top">
+<div class="field"><label>Store</label><input value="A1 MARKET"></div>
+<div class="field"><label>Date</label><input id="currentDate" type="date"></div>
+<div class="field"><label>Day</label><select id="currentDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
+<div class="field"><label>Clerk</label><input id="currentClerk" placeholder="Clerk name"></div>
+</div>
+<div id="loginStatus" class="small-note"></div>
+<div class="check-banner">Click any live row to replace its book. If the same game exists in Stop Books, the sheet will offer that book first. Sold accepts the manual plus format, like <b>23 + 7</b>.</div>
+<div class="test-controls">
+<button onclick="verifyMorning()" class="green">Run Morning Check</button>
+<button onclick="loadDemoValues()" class="secondary">Load Demo Values</button>
+<button onclick="resetValues()" class="secondary">Reset Values</button>
+<button onclick="openScanModal()" class="green">Scan</button>
+</div>
+<div id="morningStatus" class="status-pill status-ok">Morning check not run yet</div>
+<div class="small-note">Morning check compares today&apos;s row starts to yesterday&apos;s closing numbers. The numbered red circle shows how many replacements that row has taken.</div>
+<div class="table-wrap"><table><thead id="currentHead"></thead><tbody id="currentBody"></tbody></table></div>
+<div class="summary"><div></div><div class="summary-box">
+<div class="summary-row"><span>Total Instant Tickets</span><span id="currentInstant">$0</span></div>
+<div class="summary-row"><span>Total Online Sales (SR-52)</span><input id="onlineSales"></div>
+<div class="summary-row"><span>Total Sales For Day</span><span id="salesForDay">$0</span></div>
+<div class="summary-row"><span>[-] Cashes (SR-34)</span><input id="cashes"></div>
+<div class="summary-row"><span>[-] Online Cashes (SR-50)</span><input id="onlineCashes"></div>
+<div class="summary-row"><span>Total Cash in Hand</span><span id="cashInHand">$0</span></div>
+</div></div>
+</div>
+</section>
+
+<section id="next" class="page">
+<div class="blocked"><h2>Next Day Sheet Locked</h2><p>You cannot open the next day sheet today.</p><button onclick="showPage('current')" class="green">Back to Current Day</button></div>
+</section>
+
+<section id="stopBooked" class="page">
+<div class="sheet">
+<div class="sheet-top">
+<div class="field"><label>Store</label><input value="A1 MARKET" readonly></div>
+<div class="field"><label>Date</label><input value="03/27/2026" readonly></div>
+<div class="field"><label>Day</label><input value="Friday" readonly></div>
+</div>
+<div class="small-note">Stop books are half-played books kept for later reuse. Re-start date, box number, and clerk name stay blank until the book is used again.</div>
+<div class="table-wrap"><table><thead id="stopBookedHead"></thead><tbody id="stopBookedBody"></tbody></table></div>
+</div>
+</section>
+
+<div id="rowModal" class="modal-backdrop" aria-hidden="true">
+<div class="modal-card">
+<h3 id="rowModalTitle">Row Action</h3>
+<div id="rowModalSummary" class="modal-note"></div>
+<div class="modal-grid">
+<div class="field">
+<label>Action</label>
+<select id="rowModalAction">
+<option value="match">Use matching Stop Book</option>
+<option value="choose">Choose another Stop Book</option>
+<option value="new">Add New Book</option>
+<option value="archive">Put Current Book in Stop Books</option>
+</select>
+</div>
+<div class="field">
+<label>Replacement Ticket</label>
+<input id="rowModalTicket" placeholder="New ticket/start number">
+<button onclick="openScanModal()" class="secondary field-action">Scan Ticket</button>
+</div>
+<div class="field">
+<label>Stop Book</label>
+<select id="rowModalStopBook"></select>
+</div>
+<div class="field">
+<label>Clerk</label>
+<input id="rowModalClerk" placeholder="Clerk name">
+</div>
+</div>
+<div id="rowModalHint" class="status-line"></div>
+<div class="modal-actions">
+<button onclick="applyRowModal()" class="green">Apply</button>
+<button onclick="closeRowModal()" class="secondary">Cancel</button>
+</div>
+</div>
+</div>
+
+<div id="scanModal" class="modal-backdrop" aria-hidden="true">
+<div class="modal-card">
+<h3>Scan Ticket</h3>
+<div class="modal-note">Camera scan will fill the result below. If your browser blocks camera scanning, type the scanned number manually and apply it.</div>
+<video id="scanVideo" class="scan-video" playsinline muted></video>
+<div class="scan-result-row">
+<div class="field"><label>Scan Result</label><input id="scanResult" placeholder="Waiting for scan"></div>
+<button onclick="applyScanResult()" class="green">Apply Result</button>
+</div>
+<div id="scanMessage" class="status-line"></div>
+<div class="modal-actions">
+<button onclick="startScanCamera()" class="green">Start Camera</button>
+<button onclick="closeScanModal()" class="secondary">Close</button>
+</div>
+</div>
+</div>
+
+<script src="a1_market_lottery_three_day_sheet.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:
+radial-gradient(circle at 12% 8%,rgba(96,165,250,.35),transparent 28%),
+radial-gradient(circle at 88% 12%,rgba(45,212,191,.22),transparent 24%),
+linear-gradient(135deg,#0f172a 0%,#1e293b 40%,#cbd5e1 100%);color:#111;min-height:100vh;overflow-x:hidden}
+header{background:rgba(15,23,42,.88);backdrop-filter:blur(18px);color:white;padding:14px 18px;position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(15,23,42,.25)}
+h1{margin:0 0 10px;font-size:22px}.nav{display:flex;flex-wrap:wrap;gap:8px}
+button{border:1px solid rgba(255,255,255,.16);padding:10px 14px;border-radius:999px;cursor:pointer;font-weight:700;background:linear-gradient(180deg,#3b82f6,#2563eb);color:white;box-shadow:0 8px 20px rgba(15,23,42,.18);transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;font-variant-numeric:tabular-nums}
+button:hover{transform:translateY(-1px);filter:saturate(1.08)}
+button.green{background:linear-gradient(180deg,#10b981,#059669)}button.red{background:linear-gradient(180deg,#ef4444,#dc2626)}button.secondary{background:linear-gradient(180deg,#475569,#334155)}
+.page{display:none;padding:16px}.page.active{display:block}
+.login-card{max-width:720px;margin:60px auto;background:rgba(255,255,255,.78);backdrop-filter:blur(20px);padding:28px;border-radius:22px;box-shadow:0 18px 50px rgba(15,23,42,.18);border:1px solid rgba(255,255,255,.65)}
+.login-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.login-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px}
+.login-banner{background:linear-gradient(135deg,rgba(219,234,254,.88),rgba(239,246,255,.88));border:1px solid rgba(147,197,253,.8);border-radius:12px;padding:12px 14px;font-weight:700}
+body.login-locked{background:#cbd5e1}
+body.login-locked header{display:none}
+body.login-locked .page:not(#login){display:none}
+body.login-locked #login{display:block}
+.sheet{background:rgba(255,255,255,.76);backdrop-filter:blur(20px);padding:14px;max-width:1450px;margin:auto;box-shadow:0 18px 50px rgba(15,23,42,.16);border-radius:22px;border:1px solid rgba(255,255,255,.66);position:relative;overflow:hidden}
+.sheet::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.16),transparent 35%,rgba(59,130,246,.08));pointer-events:none}
+.sheet-top{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:4px}
+input,select{box-sizing:border-box;width:100%;border:1px solid rgba(15,23,42,.24);padding:8px 10px;font-size:14px;background:rgba(255,255,255,.8);border-radius:10px;box-shadow:inset 0 1px 2px rgba(15,23,42,.06);font-variant-numeric:tabular-nums}
+input[readonly]{background:#f3f4f6;cursor:not-allowed}.table-wrap{overflow:auto;border:2px solid #111}
+table{width:100%;min-width:1150px;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid rgba(15,23,42,.18);padding:4px 6px;text-align:center;height:28px}th{background:rgba(241,245,249,.9);font-weight:800}
+tbody tr:hover td{background:rgba(255,255,255,.78)}
+td.name{text-align:left;min-width:220px}
+.name-wrap{display:flex;align-items:center;gap:8px;width:100%}
+.name-wrap input{flex:1;min-width:0;text-align:left;font-weight:600}
+td input{border:0;padding:3px;text-align:center;background:transparent;font-size:13px}
+td.name input{text-align:left;font-weight:600}.sold,.total{font-weight:800}.total{color:#1d4ed8}
+.swap-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 4px;border-radius:999px;background:#dc2626;color:#fff;font-size:13px;font-weight:900;margin-left:auto;vertical-align:middle;line-height:1;box-shadow:0 0 0 1px #b91c1c inset;transform:translateY(-1px);flex:0 0 auto}
+.row-swapped td.name{background:linear-gradient(90deg,rgba(254,243,199,.9),rgba(255,251,235,.65))}
+.row-actionable{cursor:pointer}
+.modal-backdrop{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:100}
+.modal-backdrop.open{display:flex}
+.modal-card{width:min(720px,calc(100vw - 24px));background:rgba(255,255,255,.84);backdrop-filter:blur(18px);border-radius:22px;padding:18px 18px 16px;box-shadow:0 18px 60px rgba(15,23,42,.28);border:1px solid rgba(255,255,255,.7)}
+.modal-card h3{margin:0 0 10px;font-size:20px}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.modal-grid .field{margin:0}
+.field-action{width:auto;margin-top:8px;padding:8px 12px}
+.modal-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px}
+.modal-note{background:rgba(248,250,252,.92);border:1px solid #cbd5e1;border-radius:12px;padding:10px;font-size:13px;color:#334155}
+.scan-video{width:100%;aspect-ratio:16/9;background:#0f172a;border-radius:14px;object-fit:cover;border:1px solid rgba(15,23,42,.24);margin:12px 0}
+.scan-result-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.status-line{margin-top:8px;font-size:13px;font-weight:700}
+.check-banner{background:#ecfeff;border:1px solid #06b6d4;padding:10px;border-radius:8px;margin:10px 0 8px;font-weight:700}
+.test-controls{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
+.status-pill{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.status-ok{background:#dcfce7;color:#166534}
+.status-bad{background:#fee2e2;color:#991b1b}
+.row-match td{background:#f0fdf4}
+.row-mismatch td.start-cell,.row-mismatch td.end-cell{background:#fee2e2}
+.new-book-flag{background:#fef08a !important}
+.sold-input{font-weight:800}
+.summary{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.summary-box{border:2px solid #111;padding:8px;background:#fafafa}.summary-row{display:grid;grid-template-columns:1fr 160px;border-bottom:1px solid #aaa;padding:5px;font-weight:700}
+.summary-row:last-child{border-bottom:0;font-size:18px}.locked-banner{background:#fff7ed;border:1px solid #fb923c;padding:10px;border-radius:8px;margin-bottom:12px;font-weight:700}
+.blocked{max-width:650px;margin:60px auto;background:white;padding:28px;border-radius:14px;box-shadow:0 2px 10px #0003;text-align:center}
+.small-note{color:#475569;font-size:12px;margin:8px 0}#loginStatus{padding:6px 2px 2px 2px}td input[data-field="sold"]{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.03em;font-weight:900}@media print{header{display:none}body{background:white}.page:not(.active){display:none}.sheet{box-shadow:none}}
